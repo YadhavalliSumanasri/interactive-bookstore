@@ -1,0 +1,208 @@
+.mini-cart-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Shipping Progress */
+.shipping-progress-banner {
+  background-color: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-6);
+}
+
+.shipping-prompt, .shipping-unlocked {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-main);
+  margin-bottom: var(--space-2);
+}
+
+.shipping-unlocked {
+  color: var(--color-success);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+}
+
+/* Items List */
+.mini-cart-items-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mini-cart-row {
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.mini-cart-thumb {
+  width: 60px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.mini-cart-row-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-cart-item-title {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-serif);
+  color: var(--color-text-main);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.mini-cart-item-author {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.mini-cart-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.mini-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-subtle);
+}
+
+.mini-stepper button {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--color-text-main);
+}
+
+.mini-stepper button:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.mini-stepper button:disabled {
+  opacity: 0.4;
+}
+
+.stepper-val {
+  padding: 0 8px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.mini-cart-item-price {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.mini-cart-remove-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.mini-cart-remove-btn:hover {
+  opacity: 1;
+}
+
+/* Empty State */
+.mini-cart-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.empty-cart-icon {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-4);
+  opacity: 0.8;
+}
+
+.mini-cart-empty h4 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-2);
+}
+
+.mini-cart-empty p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+  max-width: 260px;
+}
+
+/* Footer Summary */
+.mini-cart-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-bg-surface);
+}
+
+.mini-cart-subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.subtotal-label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.subtotal-amount {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-main);
+}
+
+.mini-cart-taxes-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.mini-cart-buttons-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

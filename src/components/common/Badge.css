@@ -1,0 +1,61 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.badge-sm {
+  padding: 3px 8px;
+  font-size: 0.65rem;
+}
+
+.badge-md {
+  padding: 4px 10px;
+  font-size: var(--font-size-xs);
+}
+
+.badge-default {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.badge-sale {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+[data-theme='dark'] .badge-sale {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.badge-new {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+[data-theme='dark'] .badge-new {
+  background-color: #075985;
+  color: #bae6fd;
+}
+
+.badge-stock {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+[data-theme='dark'] .badge-stock {
+  background-color: #78350f;
+  color: #fde68a;
+}
+
+.badge-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}

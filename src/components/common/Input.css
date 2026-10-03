@@ -1,0 +1,113 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.input-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.input-required {
+  color: var(--color-error);
+  margin-left: var(--space-1);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: var(--font-size-sm);
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-main);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+  outline: none;
+}
+
+.input-field.with-left-icon {
+  padding-left: 40px;
+}
+
+.input-field.with-right-icon {
+  padding-right: 40px;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.input-icon-right {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.icon-success {
+  color: var(--color-success);
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.icon-error {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-error);
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.has-error .input-field {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.has-error .input-field:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2);
+}
+
+.has-success .input-field {
+  border-color: var(--color-success);
+}
+
+.input-feedback {
+  font-size: var(--font-size-xs);
+  margin-top: 2px;
+}
+
+.error-text {
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+}
+
+.helper-text {
+  color: var(--color-text-muted);
+}

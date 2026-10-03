@@ -1,0 +1,311 @@
+.book-card {
+  position: relative;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.book-card-grid {
+  height: 100%;
+}
+
+.book-card-inner {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-normal);
+}
+
+.book-card:hover .book-card-inner {
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* Cover */
+.book-cover-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: var(--color-bg-subtle);
+}
+
+.book-cover-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.book-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.book-card:hover .book-cover-img {
+  transform: scale(1.05);
+}
+
+/* Badges */
+.book-badges-overlay {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Wishlist Trigger */
+.book-wishlist-trigger {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+}
+
+.book-wishlist-trigger:hover {
+  transform: scale(1.15);
+  background-color: #ffffff;
+}
+
+.book-wishlist-trigger.is-active {
+  color: var(--color-error);
+  background-color: #fee2e2;
+  animation: heartPop 300ms ease;
+}
+
+.book-quick-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 20, 22, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+  z-index: 3;
+}
+
+/* Show on hover and on keyboard focus */
+.book-card:hover .book-quick-overlay,
+.book-card:focus-within .book-quick-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.quick-action-btn {
+  background-color: #ffffff;
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.read-sample-btn {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.read-sample-btn:hover {
+  background-color: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+.quick-action-btn:hover,
+.quick-action-btn:focus {
+  background-color: var(--color-primary-light);
+  transform: scale(1.05);
+  outline: 2px solid var(--color-accent);
+}
+
+/* Touch-specific Quick view icon button */
+.quick-action-touch-btn {
+  display: none;
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  color: var(--color-primary);
+  font-size: 16px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform var(--transition-fast);
+}
+
+.quick-action-touch-btn:active {
+  transform: scale(0.92);
+}
+
+/* On touch devices: hide hover overlay, show persistent touch quick-view icon */
+@media (hover: none) and (pointer: coarse) {
+  .book-quick-overlay {
+    display: none !important;
+  }
+  .quick-action-touch-btn {
+    display: flex;
+  }
+}
+
+/* Info Box */
+.book-info-container {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.book-category-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.book-title {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-serif);
+  line-height: 1.3;
+  margin-bottom: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-title a {
+  color: var(--color-text-main);
+}
+
+.book-title a:hover {
+  color: var(--color-primary);
+}
+
+.book-author {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.book-rating-row {
+  margin-bottom: var(--space-3);
+}
+
+.book-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.book-pricing-box {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.book-current-price {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.book-strike-price {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.book-add-cart-btn {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.book-add-cart-btn:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.book-add-cart-btn.adding {
+  background-color: var(--color-success);
+  color: #ffffff;
+}
+
+.book-add-cart-btn:disabled {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* List View Variant */
+.book-card-list .book-card-inner {
+  flex-direction: row;
+}
+
+.book-card-list .book-cover-container {
+  width: 140px;
+  flex-shrink: 0;
+  aspect-ratio: 2 / 3;
+}
+
+.book-card-list .book-info-container {
+  padding: var(--space-4) var(--space-6);
+}
+
+.book-list-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: var(--space-2) 0 var(--space-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

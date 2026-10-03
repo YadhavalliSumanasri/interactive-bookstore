@@ -1,0 +1,210 @@
+.cancel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: var(--space-4, 16px);
+}
+
+.cancel-modal-container {
+  background-color: var(--color-bg-card, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cancel-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+  background-color: var(--color-bg-subtle, #f8fafc);
+}
+
+.cancel-header-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cancel-header-text {
+  flex: 1;
+}
+
+.cancel-modal-title {
+  font-size: var(--font-size-base, 1rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text-main, #0f172a);
+}
+
+.cancel-modal-subtitle {
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-error, #ef4444);
+  font-weight: 600;
+}
+
+.cancel-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-text-muted, #64748b);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm, 4px);
+}
+
+.cancel-modal-close:hover {
+  color: var(--color-text-main, #0f172a);
+  background-color: var(--color-bg-subtle, #f1f5f9);
+}
+
+.cancel-modal-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cancel-explanation {
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text-secondary, #475569);
+  line-height: 1.5;
+}
+
+.cancel-error-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md, 8px);
+  color: #991b1b;
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+.cancel-error-alert p {
+  margin: 0 0 6px 0;
+  line-height: 1.4;
+}
+
+.retry-cancel-btn {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm, 4px);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-cancel-btn:hover {
+  background-color: #dc2626;
+}
+
+.cancel-reason-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cancel-form-label {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 600;
+  color: var(--color-text-main, #0f172a);
+}
+
+.cancel-select-field,
+.cancel-textarea-field {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border, #cbd5e1);
+  background-color: var(--color-bg-input, #ffffff);
+  color: var(--color-text-main, #0f172a);
+  font-size: var(--font-size-sm, 0.875rem);
+  box-sizing: border-box;
+}
+
+.cancel-select-field:focus,
+.cancel-textarea-field:focus {
+  outline: none;
+  border-color: var(--color-primary, #0f766e);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+}
+
+.field-error {
+  border-color: var(--color-error, #ef4444) !important;
+}
+
+.cancel-validation-msg {
+  margin: 0;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-error, #ef4444);
+  font-weight: 500;
+}
+
+.cancel-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-destructive-cancel {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius-md, 8px);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast, 0.15s ease);
+}
+
+.btn-destructive-cancel:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.btn-destructive-cancel:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-spinner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
